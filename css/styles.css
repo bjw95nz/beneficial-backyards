@@ -673,3 +673,73 @@ h3 {
 .text-muted {
   color: var(--color-ink-muted);
 }
+
+/* Feature card with photo (e.g. corten sculptures) */
+.card--feature {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+@media (min-width: 40rem) {
+  .card--feature {
+    grid-column: 1 / -1;
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+.card-notes {
+  margin: var(--space-md) 0 0;
+  padding-left: 1.2rem;
+  color: var(--color-ink-muted);
+  font-size: 0.975rem;
+}
+
+.card-notes li {
+  margin-bottom: var(--space-xs);
+}
+
+.card-notes li::marker {
+  color: var(--color-corten);
+}
+
+.card-photo {
+  margin: 0;
+}
+
+.card-photo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 32rem;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 40rem) {
+  .card-photo img {
+    margin-right: 0;
+  }
+}
+
+/* Services grid: on tablets keep the third card full width so no gap
+   is left before the full-width feature card */
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .card-grid--services > .card:nth-child(3):not(.card--feature) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Home highlight card photo */
+.card-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--space-md);
+}
