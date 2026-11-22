@@ -4,12 +4,13 @@ Static multi-page site for **Beneficial Backyards** (`beneficialbackyards.co.nz`
 
 Contact: [info@beneficialbackyards.co.nz](mailto:info@beneficialbackyards.co.nz)
 
-## Branches
+## Categories (redesign)
 
-1. Residential landscaping  
-2. Small digger work  
-3. Gardening  
-4. Garden sculptures made from corten steel  
+1. Corten steel garden sculptures (main focus)
+2. Garden maintenance
+3. Backyard supplies
+
+Landscaping and small digger work are mentioned on the About page and in the contact form.
 
 ## Preview locally
 
@@ -18,7 +19,9 @@ No build step. Open the home page in a browser:
 - Double-click `index.html`, or
 - From this folder: `python3 -m http.server 8080` then visit `http://localhost:8080/`
 
-Pages: `index.html`, `about.html`, `services.html`, `contact.html`
+Pages: `index.html`, `sculptures.html`, `garden-maintenance.html`, `backyard-supplies.html`, `about.html`, `contact.html` (`services.html` redirects to `sculptures.html` so old links keep working).
+
+Photo placeholders use `<div class="ph">Photo coming</div>`; swap each for an `<img>` when photos arrive.
 
 ## Hosting (planned)
 
