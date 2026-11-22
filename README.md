@@ -44,3 +44,12 @@ v1 uses `action="mailto:info@beneficialbackyards.co.nz"` so enquiries open the v
 ## Licence
 
 Site code and original SVG graphics in this folder are free to use for Beneficial Backyards. Google Fonts remain under their own licences.
+
+## Forms (FormSubmit)
+
+The sculpture order form (`sculptures.html#enquire`) and the contact form post to FormSubmit (free, no account) and land in info@beneficialbackyards.co.nz.
+
+- **One-time activation:** the first submission from the live site sends an "Activate Form" email to info@. Click the link in it once; until then submissions aren't delivered.
+- Gallery and home buttons link to `sculptures.html?piece=<slug>#enquire`, which preselects the sculpture.
+- With no photo attached the form sends in the background and shows an inline thanks. With a photo, it does a normal upload and FormSubmit redirects to `thank-you.html`. The AJAX endpoint can't carry files.
+- Spam protection uses the `_honey` honeypot. The captcha is turned off for a smoother experience.

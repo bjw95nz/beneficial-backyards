@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="has-sticky-cta">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -71,27 +71,33 @@
         <div class="gallery">
           <figure class="gallery-item">
             <div class="gallery-media"><img src="images/corten-sculpture-vine-panel.jpg" alt="Corten steel garden screen with a laser-cut vine and leaf pattern, standing in a backyard garden" width="677" height="1200" style="object-position:center 40%"></div>
-            <figcaption><h3>Vine panel</h3><p>Corten screen with a laser-cut vine pattern.</p></figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <div class="gallery-media"><div class="ph" role="img" aria-label="Photo placeholder">Photo coming</div></div>
-            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p></figcaption>
+            <figcaption><h3>Corten vine panel</h3><p>Corten screen with a laser-cut vine pattern.</p>
+              <a class="gallery-enquire" href="sculptures.html?piece=vine-panel#enquire" data-piece="vine-panel">Enquire / order</a></figcaption>
           </figure>
           <figure class="gallery-item">
             <div class="gallery-media"><div class="ph ph--corten" role="img" aria-label="Photo placeholder">Photo coming</div></div>
-            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p></figcaption>
+            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p>
+              <a class="gallery-enquire" href="sculptures.html?piece=piece-2#enquire" data-piece="piece-2">Enquire / order</a></figcaption>
           </figure>
           <figure class="gallery-item">
             <div class="gallery-media"><div class="ph" role="img" aria-label="Photo placeholder">Photo coming</div></div>
-            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p></figcaption>
+            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p>
+              <a class="gallery-enquire" href="sculptures.html?piece=piece-3#enquire" data-piece="piece-3">Enquire / order</a></figcaption>
           </figure>
           <figure class="gallery-item">
             <div class="gallery-media"><div class="ph ph--corten" role="img" aria-label="Photo placeholder">Photo coming</div></div>
-            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p></figcaption>
+            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p>
+              <a class="gallery-enquire" href="sculptures.html?piece=piece-4#enquire" data-piece="piece-4">Enquire / order</a></figcaption>
           </figure>
           <figure class="gallery-item">
             <div class="gallery-media"><div class="ph" role="img" aria-label="Photo placeholder">Photo coming</div></div>
-            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p></figcaption>
+            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p>
+              <a class="gallery-enquire" href="sculptures.html?piece=piece-5#enquire" data-piece="piece-5">Enquire / order</a></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-media"><div class="ph ph--corten" role="img" aria-label="Photo placeholder">Photo coming</div></div>
+            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p>
+              <a class="gallery-enquire" href="sculptures.html?piece=piece-6#enquire" data-piece="piece-6">Enquire / order</a></figcaption>
           </figure>
         </div>
       </div>
@@ -137,18 +143,111 @@
         <h2 id="corten-heading">Placeholder heading about the steel.</h2>
         <div class="divider divider--left" aria-hidden="true"><span></span></div>
         <p class="muted">Corten is a weathering steel that develops a rust-coloured surface over time. A short blurb about the finish and how it changes goes here.</p>
-        <div class="btn-row"><a class="btn btn-corten" href="contact.html">Enquire about a sculpture</a></div>
+        <div class="btn-row"><a class="btn btn-corten" href="#enquire">Enquire about a sculpture</a></div>
       </div>
     </section>
 
-    <section class="cta-band" aria-labelledby="cta-heading">
-      <div class="container">
-        <p class="eyebrow eyebrow--light">Beneficial Backyards</p>
-        <h2 id="cta-heading">Have a space in mind for a sculpture?</h2>
-        <div class="btn-row center">
-          <a class="btn btn-light" href="contact.html">Make an enquiry</a>
-          <a class="link-arrow link-arrow--light" href="sculptures.html">View sculptures</a>
+    <section class="section enquire" id="enquire" aria-labelledby="enquire-heading">
+      <div class="container enquire-grid">
+        <div class="enquire-intro">
+          <p class="eyebrow">Enquire or order</p>
+          <h2 id="enquire-heading">Order a sculpture.</h2>
+          <div class="divider divider--left" aria-hidden="true"><span></span></div>
+          <p class="muted">Tell us which piece you like and we&rsquo;ll be in touch to confirm the details. No payment is taken here.</p>
+          <ul class="enquire-notes">
+            <li><strong>Custom sizing</strong> &mdash; any piece can be made to suit your space.</li>
+            <li><strong>Order in advance</strong> &mdash; please order ahead of when you&rsquo;d like to receive it.</li>
+            <li><strong>Patina takes extra time</strong> &mdash; if you&rsquo;d like it weathered before it arrives.</li>
+          </ul>
+          <p class="muted">Rather talk? Call <a href="tel:+6421598593">021 598 593</a>.</p>
         </div>
+        <form class="contact-form js-fs-form" action="https://formsubmit.co/info@beneficialbackyards.co.nz" data-ajax="https://formsubmit.co/ajax/info@beneficialbackyards.co.nz" method="POST" enctype="multipart/form-data" name="sculpture-enquiry">
+          <input type="hidden" name="_subject" value="New sculpture enquiry - Beneficial Backyards">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://beneficialbackyards.co.nz/thank-you.html">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-group">
+            <label for="piece">Which sculpture? <span class="required" aria-hidden="true">*</span></label>
+            <select id="piece" name="Sculpture" required>
+              <option value="Corten vine panel" data-piece="vine-panel">Corten vine panel</option>
+              <option value="Sculpture 2 (name coming)" data-piece="piece-2">Sculpture 2 (name coming)</option>
+              <option value="Sculpture 3 (name coming)" data-piece="piece-3">Sculpture 3 (name coming)</option>
+              <option value="Sculpture 4 (name coming)" data-piece="piece-4">Sculpture 4 (name coming)</option>
+              <option value="Sculpture 5 (name coming)" data-piece="piece-5">Sculpture 5 (name coming)</option>
+              <option value="Sculpture 6 (name coming)" data-piece="piece-6">Sculpture 6 (name coming)</option>
+              <option value="Custom design / not sure" data-piece="custom">Custom design / not sure</option>
+            </select>
+          </div>
+          <fieldset class="form-group choice">
+            <legend>Size</legend>
+            <label><input type="radio" name="Size" value="Standard" checked> Standard</label>
+            <label><input type="radio" name="Size" value="Custom"> Custom size</label>
+          </fieldset>
+          <div class="form-row dims" data-show-when="Size=Custom" hidden>
+            <div class="form-group">
+              <label for="width">Width (cm) <span class="opt">optional</span></label>
+              <input id="width" name="Width (cm)" type="number" min="1" inputmode="numeric">
+            </div>
+            <div class="form-group">
+              <label for="height">Height (cm) <span class="opt">optional</span></label>
+              <input id="height" name="Height (cm)" type="number" min="1" inputmode="numeric">
+            </div>
+          </div>
+          <fieldset class="form-group choice">
+            <legend>Patina wanted?</legend>
+            <label><input type="radio" name="Patina" value="Yes, weathered"> Yes, weathered</label>
+            <label><input type="radio" name="Patina" value="No, fresh steel"> No, fresh steel</label>
+            <label><input type="radio" name="Patina" value="Not sure" checked> Not sure</label>
+          </fieldset>
+          <div class="form-row">
+            <fieldset class="form-group choice">
+              <legend>Delivery or pickup</legend>
+              <label><input type="radio" name="Delivery or pickup" value="Delivery" checked> Delivery</label>
+              <label><input type="radio" name="Delivery or pickup" value="Pickup"> Pickup</label>
+            </fieldset>
+            <div class="form-group">
+              <label for="suburb">Suburb / town</label>
+              <input id="suburb" name="Suburb / town" type="text" autocomplete="address-level2">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="wanted">When would you like it by? <span class="opt">optional</span></label>
+            <input id="wanted" name="Wanted by" type="text" placeholder="e.g. March, or before Christmas">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="e-name">Name <span class="required" aria-hidden="true">*</span></label>
+              <input id="e-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label for="e-phone">Phone <span class="opt">optional</span></label>
+              <input id="e-phone" name="Phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="e-email">Email <span class="required" aria-hidden="true">*</span></label>
+            <input id="e-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="e-message">Anything else?</label>
+            <textarea id="e-message" name="Message" placeholder="Where it will go, colours around it, questions&hellip;"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="e-photo">Photo of your space <span class="opt">optional, up to 10 MB</span></label>
+            <input id="e-photo" name="Photo of space" type="file" accept="image/*">
+          </div>
+          <button class="btn btn-corten btn-block" type="submit">Send enquiry</button>
+          <p class="form-note">Goes straight to info@beneficialbackyards.co.nz. We&rsquo;ll reply by email or phone.</p>
+          <div class="form-status form-status--ok" role="status" hidden>
+            <h3>Thanks &mdash; your enquiry is on its way.</h3>
+            <p>We&rsquo;ll get back to you soon. If it&rsquo;s urgent, call <a href="tel:+6421598593">021 598 593</a>.</p>
+          </div>
+          <div class="form-status form-status--error" role="alert" hidden>
+            <h3>Sorry, that didn&rsquo;t send.</h3>
+            <p>Please try again, or reach us directly on <a href="tel:+6421598593">021 598 593</a> or <a href="mailto:info@beneficialbackyards.co.nz">info@beneficialbackyards.co.nz</a>.</p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -180,8 +279,8 @@
           <p class="footer-heading">Information</p>
           <ul class="footer-list">
             <li><a href="contact.html">Contact us</a></li>
-            <li><a href="sculptures.html#ordering">Ordering a sculpture</a></li>
-            <li><a href="contact.html">Request a quote</a></li>
+            <li><a href="sculptures.html#enquire">Order a sculpture</a></li>
+            <li><a href="sculptures.html#ordering">How ordering works</a></li>
           </ul>
         </div>
       </div>
@@ -191,7 +290,7 @@
       </div>
     </div>
   </footer>
-
+  <a class="sticky-cta" href="#enquire">Enquire about a sculpture</a>
   <script src="js/main.js" defer></script>
 </body>
 </html>

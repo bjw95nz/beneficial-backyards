@@ -55,15 +55,20 @@
           <p class="eyebrow">Enquiries</p>
           <h2 id="c-heading">Let&rsquo;s talk.</h2>
           <div class="divider divider--left" aria-hidden="true"><span></span></div>
-          <p class="muted">Ask about a sculpture, garden maintenance or backyard supplies.</p>
+          <p class="muted">Ask about garden maintenance, backyard supplies or anything else. Ordering a sculpture? Use the <a href="sculptures.html#enquire">sculpture order form</a>.</p>
           <dl class="contact-details">
             <dt>Phone</dt><dd><a href="tel:+6421598593">021 598 593</a></dd>
             <dt>Email</dt><dd><a href="mailto:info@beneficialbackyards.co.nz">info@beneficialbackyards.co.nz</a></dd>
             <dt>Location</dt><dd>Christchurch, New Zealand</dd>
           </dl>
         </div>
-        <!-- mailto for static hosting; can later swap to a free form backend (e.g. Formspree) keeping the name attributes. -->
-        <form class="contact-form" action="mailto:info@beneficialbackyards.co.nz" method="post" enctype="text/plain" name="contact">
+        <!-- FormSubmit (free, no account). Needs a one-time activation click from the first submission email sent to info@beneficialbackyards.co.nz. -->
+        <form class="contact-form js-fs-form" action="https://formsubmit.co/info@beneficialbackyards.co.nz" data-ajax="https://formsubmit.co/ajax/info@beneficialbackyards.co.nz" method="POST" name="contact">
+          <input type="hidden" name="_subject" value="New website enquiry - Beneficial Backyards">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://beneficialbackyards.co.nz/thank-you.html">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-row">
             <div class="form-group">
               <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
@@ -71,7 +76,7 @@
             </div>
             <div class="form-group">
               <label for="phone">Phone</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel">
+              <input id="phone" name="Phone" type="tel" autocomplete="tel">
             </div>
           </div>
           <div class="form-group">
@@ -80,7 +85,7 @@
           </div>
           <div class="form-group">
             <label for="subject">Enquiry about</label>
-            <select id="subject" name="subject">
+            <select id="subject" name="Enquiry about">
               <option value="sculptures">Corten steel sculptures</option>
               <option value="maintenance">Garden maintenance</option>
               <option value="supplies">Backyard supplies</option>
@@ -90,10 +95,18 @@
           </div>
           <div class="form-group">
             <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
-            <textarea id="message" name="message" required placeholder="Tell us a little about your space or what you&rsquo;re after&hellip;"></textarea>
+            <textarea id="message" name="Message" required placeholder="Tell us a little about your space or what you&rsquo;re after&hellip;"></textarea>
           </div>
           <button class="btn btn-corten" type="submit">Send enquiry</button>
-          <p class="form-note">Sending opens your email app, addressed to info@beneficialbackyards.co.nz.</p>
+          <p class="form-note">Goes straight to info@beneficialbackyards.co.nz.</p>
+          <div class="form-status form-status--ok" role="status" hidden>
+            <h3>Thanks &mdash; your enquiry is on its way.</h3>
+            <p>We&rsquo;ll get back to you soon. If it&rsquo;s urgent, call <a href="tel:+6421598593">021 598 593</a>.</p>
+          </div>
+          <div class="form-status form-status--error" role="alert" hidden>
+            <h3>Sorry, that didn&rsquo;t send.</h3>
+            <p>Please try again, or reach us directly on <a href="tel:+6421598593">021 598 593</a> or <a href="mailto:info@beneficialbackyards.co.nz">info@beneficialbackyards.co.nz</a>.</p>
+          </div>
         </form>
       </div>
     </section>
@@ -126,8 +139,8 @@
           <p class="footer-heading">Information</p>
           <ul class="footer-list">
             <li><a href="contact.html">Contact us</a></li>
-            <li><a href="sculptures.html#ordering">Ordering a sculpture</a></li>
-            <li><a href="contact.html">Request a quote</a></li>
+            <li><a href="sculptures.html#enquire">Order a sculpture</a></li>
+            <li><a href="sculptures.html#ordering">How ordering works</a></li>
           </ul>
         </div>
       </div>
