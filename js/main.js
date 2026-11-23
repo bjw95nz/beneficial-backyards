@@ -26,7 +26,7 @@
     if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setOpen(false); toggle.focus(); }
   });
   nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
-  var mq = window.matchMedia("(min-width: 64rem)");
+  var mq = window.matchMedia("(min-width: 75rem)");
   var onBp = function (e) { if (e.matches) setOpen(false); };
   if (mq.addEventListener) mq.addEventListener("change", onBp); else if (mq.addListener) mq.addListener(onBp);
 })();
@@ -110,5 +110,56 @@
         .catch(function () { if (err) err.hidden = false; })
         .then(function () { form.classList.remove("is-sending"); });
     });
+  });
+})();
+
+/* Before / after slider: pointer (mouse + touch) and keyboard */
+(function () {
+  "use strict";
+  document.querySelectorAll(".ba").forEach(function (ba) {
+    var handle = ba.querySelector(".ba-handle");
+    var pos = 50, dragging = false, startX = 0, startY = 0, decided = false;
+    function set(p) {
+      pos = Math.max(0, Math.min(100, p));
+      ba.style.setProperty("--pos", pos + "%");
+      handle.setAttribute("aria-valuenow", Math.round(pos));
+      handle.setAttribute("aria-valuetext", Math.round(pos) + "% before");
+    }
+    function fromEvent(e) {
+      var r = ba.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    }
+    ba.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true; decided = e.pointerType === "mouse"; startX = e.clientX; startY = e.clientY;
+      if (decided) { ba.setPointerCapture(e.pointerId); ba.classList.add("is-dragging"); fromEvent(e); }
+    });
+    ba.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      if (!decided) {
+        // On touch, only take over once the gesture is clearly horizontal (vertical = page scroll)
+        var dx = Math.abs(e.clientX - startX), dy = Math.abs(e.clientY - startY);
+        if (dx < 6 && dy < 6) return;
+        if (dy > dx) { dragging = false; return; }
+        decided = true; ba.setPointerCapture(e.pointerId); ba.classList.add("is-dragging");
+      }
+      fromEvent(e);
+    });
+    function end(e) {
+      if (dragging && !decided && e.type === "pointerup") fromEvent(e); // a tap jumps there
+      dragging = false; ba.classList.remove("is-dragging");
+    }
+    ba.addEventListener("pointerup", end);
+    ba.addEventListener("pointercancel", end);
+    handle.addEventListener("keydown", function (e) {
+      var step = e.shiftKey ? 20 : 5;
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") set(pos - step);
+      else if (e.key === "ArrowRight" || e.key === "ArrowUp") set(pos + step);
+      else if (e.key === "Home") set(0);
+      else if (e.key === "End") set(100);
+      else return;
+      e.preventDefault();
+    });
+    set(50);
   });
 })();

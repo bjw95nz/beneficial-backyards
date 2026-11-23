@@ -8,9 +8,12 @@ Contact: [info@beneficialbackyards.co.nz](mailto:info@beneficialbackyards.co.nz)
 
 1. Corten steel garden sculptures (main focus)
 2. Garden maintenance
-3. Backyard supplies
+3. Landscaping & Excavation (`landscaping-excavation.html`; display name lives in `LANDSCAPE_NAME` in the build script)
+4. Backyard supplies
 
-Landscaping and small digger work are mentioned on the About page and in the contact form.
+Project photos live in `images/projects/`. They are web-sized (≤1600px, ~250 KB) with EXIF/GPS stripped, and got gentle, uniform tweaks: ±2% white balance, a slight shadow lift on darker shots, +4% contrast and light sharpening.
+
+The before/after slider (`.ba`, in `js/main.js`) works with mouse, touch (horizontal drag; vertical swipes still scroll the page) and keyboard (arrow keys, Shift for bigger steps, Home/End).
 
 ## Preview locally
 
