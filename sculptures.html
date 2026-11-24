@@ -167,6 +167,8 @@
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://beneficialbackyards.co.nz/thank-you.html">
+          <input type="hidden" name="Terms accepted" value="By accepting a quote, I agree to pay for the work completed to achieve the agreed outcome, and payment is due within 24 hours of job completion. (Quote terms v1, Nov 2026, https://beneficialbackyards.co.nz/terms.html)">
+          <input type="hidden" name="Terms accepted at" class="js-terms-time" value="">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-group">
             <label for="piece">Which sculpture? <span class="required" aria-hidden="true">*</span></label>
@@ -238,6 +240,11 @@
             <label for="e-photo">Photo of your space <span class="opt">optional, up to 10 MB</span></label>
             <input id="e-photo" name="Photo of space" type="file" accept="image/*">
           </div>
+          <div class="form-group terms-check">
+            <label for="e-terms"><input id="e-terms" class="js-terms" type="checkbox" name="Terms agreed" value="Yes" required>
+              <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a>: by accepting a quote, I agree to pay for the work completed to achieve the agreed outcome, and payment is due within 24 hours of job completion. <span class="required" aria-hidden="true">*</span></span></label>
+            <p class="terms-error" role="alert" hidden>Please tick the box to agree to the terms before sending.</p>
+          </div>
           <button class="btn btn-corten btn-block" type="submit">Send enquiry</button>
           <p class="form-note">Goes straight to info@beneficialbackyards.co.nz. We&rsquo;ll reply by email or phone.</p>
           <div class="form-status form-status--ok" role="status" hidden>
@@ -283,6 +290,7 @@
             <li><a href="contact.html">Contact us</a></li>
             <li><a href="sculptures.html#enquire">Order a sculpture</a></li>
             <li><a href="sculptures.html#ordering">How ordering works</a></li>
+            <li><a href="terms.html">Quote &amp; payment terms</a></li>
           </ul>
         </div>
       </div>

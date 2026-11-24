@@ -80,12 +80,50 @@
     }, { threshold: 0.05 }).observe(enquire);
   }
 
+  function nzTimestamp() {
+    var now = new Date();
+    try {
+      var tz = "Pacific/Auckland";
+      var p = {};
+      new Intl.DateTimeFormat("en-NZ", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+        .formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
+      var asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+      var off = Math.round((asUTC - Math.floor(now.getTime() / 1000) * 1000) / 60000);
+      var sign = off >= 0 ? "+" : "-", a = Math.abs(off);
+      var iso = p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute + ":" + p.second +
+        sign + String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0");
+      var readable = new Intl.DateTimeFormat("en-NZ", { timeZone: tz, weekday: "long", day: "numeric", month: "long",
+        year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(now);
+      return iso + " (" + readable + ")";
+    } catch (err) {
+      return now.toISOString() + " (UTC)";
+    }
+  }
+
   // FormSubmit: AJAX for an inline thanks; if a photo is attached, submit normally
   // (the AJAX endpoint can't carry files) and FormSubmit redirects to thank-you.html.
   document.querySelectorAll("form.js-fs-form").forEach(function (form) {
     var ok = form.querySelector(".form-status--ok");
     var err = form.querySelector(".form-status--error");
+    var terms = form.querySelector(".js-terms");
+    var termsWrap = terms && terms.closest(".terms-check");
+    var termsErr = termsWrap && termsWrap.querySelector(".terms-error");
+    if (terms) terms.addEventListener("change", function () {
+      if (terms.checked && termsWrap) { termsWrap.classList.remove("is-invalid"); if (termsErr) termsErr.hidden = true; }
+    });
     form.addEventListener("submit", function (e) {
+      // Terms must be ticked (backs up the HTML "required" attribute)
+      if (terms && !terms.checked) {
+        e.preventDefault();
+        if (termsWrap) termsWrap.classList.add("is-invalid");
+        if (termsErr) termsErr.hidden = false;
+        terms.focus();
+        return;
+      }
+      // Record when the terms were accepted, in NZ time (used by both the AJAX and photo-upload paths)
+      var stamp = form.querySelector(".js-terms-time");
+      if (stamp) stamp.value = nzTimestamp();
       var file = form.querySelector('input[type="file"]');
       if (file && file.files && file.files.length) return; // native multipart POST
       if (!window.fetch) return;

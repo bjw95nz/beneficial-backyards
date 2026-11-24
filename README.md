@@ -56,3 +56,13 @@ The sculpture order form (`sculptures.html#enquire`) and the contact form post t
 - Gallery and home buttons link to `sculptures.html?piece=<slug>#enquire`, which preselects the sculpture.
 - With no photo attached the form sends in the background and shows an inline thanks. With a photo, it does a normal upload and FormSubmit redirects to `thank-you.html`. The AJAX endpoint can't carry files.
 - Spam protection uses the `_honey` honeypot. The captcha is turned off for a smoother experience.
+
+## Quote terms
+
+Both forms have a required "I agree to the Terms" checkbox. JavaScript blocks sending if it's unticked, backing up the HTML check. Each submission email includes:
+
+- `Terms agreed`: Yes
+- `Terms accepted`: the full wording, version and terms URL
+- `Terms accepted at`: NZ time in ISO format plus a readable version, filled in on submit
+
+The wording and version (`TERMS_TEXT`, `TERMS_VERSION`) live in the build script. `terms.html` is DRAFT wording and should be checked before relying on it.
