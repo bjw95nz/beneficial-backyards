@@ -59,10 +59,10 @@ The sculpture order form (`sculptures.html#enquire`) and the contact form post t
 
 ## Quote terms
 
-Both forms have a required "I agree to the Terms" checkbox. JavaScript blocks sending if it's unticked, backing up the HTML check. Each submission email includes:
+The enquiry forms have no terms checkbox, so first contact stays easy. Customers accept the terms after they get a quote, on `accept-quote.html`. That page is noindex, isn't in the nav, and is linked from the bottom of `terms.html`.
 
-- `Terms agreed`: Yes
-- `Terms accepted`: the full wording, version and terms URL
-- `Terms accepted at`: NZ time in ISO format plus a readable version, filled in on submit
+- It has a required "I agree to Beneficial Backyards' Ts & Cs" checkbox, which JavaScript also checks.
+- The email arrives with the subject "Quote accepted - Beneficial Backyards" and includes Terms agreed, Terms version, Terms summary, and Terms accepted at (NZ time).
+- Personalised links prefill the form: `https://beneficialbackyards.co.nz/accept-quote.html?ref=Q-1042&amount=%241%2C250` (URL-encode spaces as %20, `$` as %24 and `,` as %2C).
 
 The wording and version (`TERMS_TEXT`, `TERMS_VERSION`) live in the build script. `terms.html` is DRAFT wording and should be checked before relying on it.

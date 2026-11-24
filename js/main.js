@@ -201,3 +201,13 @@
     set(50);
   });
 })();
+
+/* Prefill fields from URL params, e.g. accept-quote.html?ref=Q-1042&amount=1250 */
+(function () {
+  "use strict";
+  var params = new URLSearchParams(window.location.search);
+  document.querySelectorAll("[data-param]").forEach(function (el) {
+    var v = params.get(el.getAttribute("data-param"));
+    if (v && !el.value) el.value = v.slice(0, 200);
+  });
+})();
