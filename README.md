@@ -9,7 +9,7 @@ Contact: [info@beneficialbackyards.co.nz](mailto:info@beneficialbackyards.co.nz)
 1. Corten steel garden sculptures (main focus)
 2. Garden maintenance
 3. Landscaping & Excavation (`landscaping-excavation.html`; display name lives in `LANDSCAPE_NAME` in the build script)
-4. Backyard supplies
+4. Backyard supplies: hidden for now (`SHOW_SUPPLIES = False` in the build script; the page source is kept there, ready to switch back on)
 
 Project photos live in `images/projects/`. They are web-sized (≤1600px, ~250 KB) with EXIF/GPS stripped, and got gentle, uniform tweaks: ±2% white balance, a slight shadow lift on darker shots, +4% contrast and light sharpening.
 
@@ -22,7 +22,7 @@ No build step. Open the home page in a browser:
 - Double-click `index.html`, or
 - From this folder: `python3 -m http.server 8080` then visit `http://localhost:8080/`
 
-Pages: `index.html`, `sculptures.html`, `garden-maintenance.html`, `backyard-supplies.html`, `about.html`, `contact.html` (`services.html` redirects to `sculptures.html` so old links keep working).
+Pages: `index.html`, `sculptures.html`, `garden-maintenance.html`, `landscaping-excavation.html`, `pricing.html`, `about.html`, `contact.html`, `terms.html`, `thank-you.html` (`services.html` redirects to `sculptures.html` so old links keep working).
 
 Photo placeholders use `<div class="ph">Photo coming</div>`; swap each for an `<img>` when photos arrive.
 

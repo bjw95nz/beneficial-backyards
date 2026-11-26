@@ -26,7 +26,7 @@
     if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setOpen(false); toggle.focus(); }
   });
   nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
-  var mq = window.matchMedia("(min-width: 80rem)");
+  var mq = window.matchMedia("(min-width: 70rem)");
   var onBp = function (e) { if (e.matches) setOpen(false); };
   if (mq.addEventListener) mq.addEventListener("change", onBp); else if (mq.addListener) mq.addListener(onBp);
 })();

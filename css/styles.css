@@ -171,7 +171,7 @@ p { margin: 0 0 1rem; }
 .nav-cta { margin-top: 2rem; }
 .site-nav .nav-cta a { display: inline-block; font-family: var(--font-sans); font-size: 0.78rem; padding: 1rem 1.75rem; background: var(--corten); color: #fff; }
 
-@media (min-width: 80rem) {
+@media (min-width: 70rem) {
   .nav-toggle { display: none; }
   .site-nav {
     display: flex !important; align-items: center; gap: 1.75rem;
