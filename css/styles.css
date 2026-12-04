@@ -390,6 +390,33 @@ p { margin: 0 0 1rem; }
   background: var(--corten-soft); color: var(--corten-hover); padding: 0.25rem 0.6rem; margin-bottom: 1rem;
 }
 
+
+/* Weekend-only garden and landscaping availability */
+.avail-note {
+  margin: 1.15rem 0 0;
+  padding: 0.95rem 1.1rem 0.95rem 1.2rem;
+  border-left: 3px solid var(--corten);
+  background: var(--corten-soft);
+  color: var(--ink);
+}
+.avail-note a { color: var(--corten-hover); font-weight: 600; }
+.avail-note a:hover { color: var(--ink); }
+.center .avail-note { text-align: left; max-width: 36rem; margin-left: auto; margin-right: auto; }
+.also-avail { }
+.also-avail .narrow { margin-bottom: 0.5rem; }
+.tile-grid--2 { grid-template-columns: 1fr; max-width: 46rem; margin: 2rem auto 0; }
+@media (min-width: 40rem) { .tile-grid--2 { grid-template-columns: repeat(2, 1fr); } }
+.tile-grid--2 .tile { aspect-ratio: 4 / 3; }
+.footer-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.05rem;
+  color: rgba(255,253,248,0.75);
+  margin: -0.35rem 0 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
