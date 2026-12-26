@@ -718,3 +718,14 @@ fieldset.form-group { border: 0; padding: 0; min-width: 0; }
   position: static; width: 100%; height: auto; max-width: 40rem; object-fit: contain;
 }
 @media (min-width: 56rem) { .split-media:has(> img[src*="flame-drops"]) { padding: 3rem 2.5rem; } }
+
+/* "More sculptures coming soon" note under the galleries (toggle: MORE_COMING in bb-build.py) */
+.coming-soon {
+  max-width: 38rem; margin: 2.25rem auto 0; padding: 0.9rem 1.25rem;
+  text-align: center; color: var(--ink);
+  font-family: var(--font-display); font-style: italic; font-weight: 300;
+  font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.45;
+  border-top: 1px solid rgba(184, 92, 56, 0.35); border-bottom: 1px solid rgba(184, 92, 56, 0.35);
+}
+.coming-soon a { color: var(--corten-hover); font-style: normal; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.coming-soon a:hover { color: var(--ink); }
