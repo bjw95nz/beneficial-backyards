@@ -62,7 +62,7 @@
           </dl>
         </div>
         <!-- FormSubmit (free, no account). Needs a one-time activation click from the first submission email sent to info@beneficialbackyards.co.nz. -->
-        <form class="contact-form js-fs-form" action="https://formsubmit.co/info@beneficialbackyards.co.nz" data-ajax="https://formsubmit.co/ajax/info@beneficialbackyards.co.nz" method="POST" name="contact">
+        <form class="contact-form js-fs-form" action="https://formsubmit.co/info@beneficialbackyards.co.nz" data-ajax="https://formsubmit.co/ajax/info@beneficialbackyards.co.nz" method="POST" enctype="multipart/form-data" name="contact">
           <input type="hidden" name="_subject" value="New website enquiry - Beneficial Backyards">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -94,6 +94,10 @@
           <div class="form-group">
             <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
             <textarea id="message" name="Message" required placeholder="Tell us a little about your space or what you&rsquo;re after&hellip;"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="c-photo">Photo <span class="opt">optional, up to 10 MB</span></label>
+            <input id="c-photo" name="Photo" type="file" accept="image/*">
           </div>
           <button class="btn btn-corten" type="submit">Send enquiry</button>
           <p class="form-note">Goes straight to info@beneficialbackyards.co.nz.</p>
