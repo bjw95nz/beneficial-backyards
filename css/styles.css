@@ -656,3 +656,22 @@ fieldset.form-group { border: 0; padding: 0; min-width: 0; }
 .rate-block p:last-child { margin-bottom: 0; }
 .rate-inc { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 400; color: var(--ink-muted); }
 .intro-grid--spaced { margin-bottom: 3rem; }
+
+/* Two-piece layouts: home sculpture gallery and sculptures page with exactly two pieces */
+.tile-grid--pair { grid-template-columns: repeat(2, 1fr); max-width: 46rem; margin: 0 auto; }
+.gallery--pair { grid-template-columns: repeat(2, 1fr); max-width: 46rem; margin: 0 auto; }
+@media (min-width: 60rem) {
+  .gallery--pair { grid-template-columns: repeat(2, 1fr); gap: 3.5rem 1.75rem; }
+}
+
+/* Official stacked wordmark logo (replaces the placeholder icon + text) */
+.logo-img { display: block; width: auto; height: 3.1rem; }
+.logo-img--dark { display: none; }
+.site-header.is-solid .logo-img--dark,
+.site-header.nav-open .logo-img--dark,
+.solid-header .site-header .logo-img--dark { display: block; }
+.site-header.is-solid .logo-img--light,
+.site-header.nav-open .logo-img--light,
+.solid-header .site-header .logo-img--light { display: none; }
+.logo-img--footer { height: 4.6rem; }
+@media (max-width: 30rem) { .logo-img { height: 2.8rem; } }

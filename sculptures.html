@@ -17,12 +17,8 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="logo" href="index.html">
-        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect width="32" height="32" rx="6" fill="#2a5538"/>
-          <path fill="#f8f4ec" d="M16 6c-1.5 4-5 6.5-8 7.5 3 .5 5.5 2.5 7 5.5 1.5-3 4-5 7-5.5C19 12.5 15.5 10 16 6z"/>
-          <path fill="none" stroke="#c45c26" stroke-width="2" stroke-linecap="round" d="M16 19v7M16 26c-3-1-5-3-5-5"/>
-        </svg>
-        Beneficial Backyards
+        <img class="logo-img logo-img--light" src="images/bb-logo-light.png" alt="Beneficial Backyards" width="480" height="240">
+        <img class="logo-img logo-img--dark" src="images/bb-logo.png" alt="Beneficial Backyards" width="480" height="240">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -69,7 +65,7 @@
           <p class="eyebrow">Gallery</p>
           <h2 id="gallery-heading">The collection</h2>
         </div>
-        <div class="gallery">
+        <div class="gallery gallery--pair">
           <figure class="gallery-item">
             <div class="gallery-media"><img src="images/corten-sculpture-vine-panel.jpg" alt="Corten steel garden screen with a laser-cut vine and leaf pattern, standing in a backyard garden" width="677" height="1200" style="object-position:center 40%"></div>
             <figcaption><h3>Corten vine panel</h3><p>Corten screen with a laser-cut vine pattern.</p>
@@ -79,26 +75,6 @@
             <div class="gallery-media"><img src="images/projects/corten-flame-drops-planter.jpg" alt="Flame Drops: three rusted corten steel flame-shaped sculptures with curved petal-like blades, one tall and two smaller, in a timber raised planter" width="1600" height="903" loading="lazy" decoding="async"></div>
             <figcaption><h3>Flame Drops</h3><p>Three flame-shaped corten pieces: one tall, two smaller.</p>
               <a class="gallery-enquire" href="sculptures.html?piece=flame-drops#enquire" data-piece="flame-drops">Enquire / order</a></figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <div class="gallery-media"><div class="ph" role="img" aria-label="Photo placeholder">Photo coming</div></div>
-            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p>
-              <a class="gallery-enquire" href="sculptures.html?piece=piece-3#enquire" data-piece="piece-3">Enquire / order</a></figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <div class="gallery-media"><div class="ph ph--corten" role="img" aria-label="Photo placeholder">Photo coming</div></div>
-            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p>
-              <a class="gallery-enquire" href="sculptures.html?piece=piece-4#enquire" data-piece="piece-4">Enquire / order</a></figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <div class="gallery-media"><div class="ph" role="img" aria-label="Photo placeholder">Photo coming</div></div>
-            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p>
-              <a class="gallery-enquire" href="sculptures.html?piece=piece-5#enquire" data-piece="piece-5">Enquire / order</a></figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <div class="gallery-media"><div class="ph ph--corten" role="img" aria-label="Photo placeholder">Photo coming</div></div>
-            <figcaption><h3>Sculpture name</h3><p>Short description to come.</p>
-              <a class="gallery-enquire" href="sculptures.html?piece=piece-6#enquire" data-piece="piece-6">Enquire / order</a></figcaption>
           </figure>
         </div>
       </div>
@@ -174,10 +150,6 @@
             <select id="piece" name="Sculpture" required>
               <option value="Corten vine panel" data-piece="vine-panel">Corten vine panel</option>
               <option value="Flame Drops" data-piece="flame-drops">Flame Drops</option>
-              <option value="Sculpture 3 (name coming)" data-piece="piece-3">Sculpture 3 (name coming)</option>
-              <option value="Sculpture 4 (name coming)" data-piece="piece-4">Sculpture 4 (name coming)</option>
-              <option value="Sculpture 5 (name coming)" data-piece="piece-5">Sculpture 5 (name coming)</option>
-              <option value="Sculpture 6 (name coming)" data-piece="piece-6">Sculpture 6 (name coming)</option>
               <option value="Custom design / not sure" data-piece="custom">Custom design / not sure</option>
             </select>
           </div>
@@ -258,11 +230,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-contact">
-          <p class="logo footer-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect width="32" height="32" rx="6" fill="#2a5538"/>
-          <path fill="#f8f4ec" d="M16 6c-1.5 4-5 6.5-8 7.5 3 .5 5.5 2.5 7 5.5 1.5-3 4-5 7-5.5C19 12.5 15.5 10 16 6z"/>
-          <path fill="none" stroke="#c45c26" stroke-width="2" stroke-linecap="round" d="M16 19v7M16 26c-3-1-5-3-5-5"/>
-        </svg> Beneficial Backyards</p>
+          <p class="footer-brand"><img class="logo-img logo-img--footer" src="images/bb-logo-light.png" alt="Beneficial Backyards" width="480" height="240" loading="lazy" decoding="async"></p>
           <p class="footer-tagline">Corten sculptures, made in Christchurch.</p>
           <p>Christchurch, New Zealand</p>
           <p><a href="tel:+6421598593">021 598 593</a></p>
