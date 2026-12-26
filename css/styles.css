@@ -675,3 +675,46 @@ fieldset.form-group { border: 0; padding: 0; min-width: 0; }
 .solid-header .site-header .logo-img--light { display: none; }
 .logo-img--footer { height: 4.6rem; }
 @media (max-width: 30rem) { .logo-img { height: 2.8rem; } }
+
+/* Trade Me photos: show the whole portrait vine panel (never crop it) */
+.split-media--vine {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cream); padding: 2.5rem 1.5rem;
+}
+.split-media--vine img.vine-full {
+  position: static; width: auto; height: auto;
+  max-width: min(100%, 24rem); max-height: 36rem;
+  object-fit: contain; box-shadow: 0 12px 32px rgba(28,42,28,0.14);
+}
+@media (min-width: 56rem) { .split-media--vine { padding: 3.5rem; } .split-media--vine img.vine-full { max-width: min(100%, 26rem); } }
+
+/* Home gallery: vine tile keeps the photo's own portrait ratio; Flame Drops tile matches its height */
+.tile-grid--pair { align-items: center; }
+.tile--vine { aspect-ratio: 465 / 710; background: var(--cream); }
+.tile--vine img.vine-full { object-fit: contain; }
+/* Flame Drops keeps its own landscape ratio (full photo, no letterbox), centred beside the vine tile */
+.tile-grid--pair .tile:not(.tile--vine) { aspect-ratio: 1872 / 1056; background: var(--cream); }
+.tile-grid--pair .tile:not(.tile--vine) img { object-fit: contain; }
+.tile-grid--pair .tile:not(.tile--vine)::after, .tile--vine::after { display: none; }
+.tile-grid--pair .tile:hover img { transform: none; }
+
+/* Sculptures page: vine card shows the full panel; Flame Drops card shows the full landscape photo, centred */
+.gallery--pair { align-items: start; }
+.gallery-media:has(img.vine-full) { aspect-ratio: 465 / 710; background: var(--cream); }
+.gallery-media img.vine-full { object-fit: contain; }
+.gallery--pair .gallery-media:has(img[src*="flame-drops"]) {
+  aspect-ratio: 1872 / 1056; display: flex; align-items: center; background: var(--cream);
+}
+.gallery--pair .gallery-media:has(img[src*="flame-drops"]) img {
+  position: static; width: 100%; height: auto; object-fit: contain;
+}
+
+/* Home Our Story: show the whole landscape Flame Drops photo instead of cropping its sides */
+.split-media:has(> img[src*="flame-drops"]) {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cream); padding: 2rem 1.25rem;
+}
+.split-media:has(> img[src*="flame-drops"]) > img {
+  position: static; width: 100%; height: auto; max-width: 40rem; object-fit: contain;
+}
+@media (min-width: 56rem) { .split-media:has(> img[src*="flame-drops"]) { padding: 3rem 2.5rem; } }
