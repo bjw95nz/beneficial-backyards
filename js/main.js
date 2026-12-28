@@ -80,12 +80,14 @@
     }, { threshold: 0.05 }).observe(enquire);
   }
 
-  // FormSubmit: AJAX for an inline thanks; if a photo is attached, submit normally
+  // FormSubmit: AJAX without a photo, then redirect to thank-you.html after success;
+  // if a photo is attached, submit normally
   // (the AJAX endpoint can't carry files) and FormSubmit redirects to thank-you.html.
   document.querySelectorAll("form.js-fs-form").forEach(function (form) {
-    var ok = form.querySelector(".form-status--ok");
     var err = form.querySelector(".form-status--error");
+    var pending = false;
     form.addEventListener("submit", function (e) {
+      if (pending) { e.preventDefault(); return; }
       var file = form.querySelector('input[type="file"]');
       if (file && file.files && file.files.length) return; // native multipart POST
       if (!window.fetch) return;
@@ -93,6 +95,7 @@
       if (form.querySelector('[name="_honey"]').value) return;
       var data = {};
       new FormData(form).forEach(function (v, k) { if (typeof v === "string" && k !== "_honey") data[k] = v; });
+      pending = true;
       form.classList.add("is-sending");
       if (err) err.hidden = true;
       fetch(form.getAttribute("data-ajax"), {
@@ -100,15 +103,29 @@
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(data)
       })
-        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r.ok) throw new Error("Not sent");
+          return r.json();
+        })
         .then(function (res) {
           // FormSubmit returns success as the string "true"/"false"
-          if (String(res.success) !== "true") throw new Error(res.message || "Not sent");
+          if (!res || String(res.success) !== "true") throw new Error((res && res.message) || "Not sent");
           form.classList.add("is-sent");
-          if (ok) { ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          var next = form.querySelector('[name="_next"]');
+          window.location.assign(next && next.value ? next.value : "https://beneficialbackyards.co.nz/thank-you.html");
         })
-        .catch(function () { if (err) err.hidden = false; })
-        .then(function () { form.classList.remove("is-sending"); });
+        .catch(function () {
+          pending = false;
+          form.classList.remove("is-sending");
+          if (err) err.hidden = false;
+        });
+    });
+    // Allow another enquiry if the visitor returns using the browser's back button.
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      pending = false;
+      form.classList.remove("is-sending", "is-sent");
+      if (err) err.hidden = true;
     });
   });
 })();

@@ -54,7 +54,7 @@ The sculpture order form (`sculptures.html#enquire`) and the contact form post t
 
 - **One-time activation:** the first submission from the live site sends an "Activate Form" email to info@. Click the link in it once; until then submissions aren't delivered.
 - Gallery and home buttons link to `sculptures.html?piece=<slug>#enquire`, which preselects the sculpture.
-- With no photo attached the form sends in the background and shows an inline thanks. With a photo, it does a normal upload and FormSubmit redirects to `thank-you.html`. The AJAX endpoint can't carry files.
+- With no photo attached the form sends in the background and, once FormSubmit confirms success, redirects to `thank-you.html`. With a photo, it does a normal upload and FormSubmit redirects to `thank-you.html`. The AJAX endpoint can't carry files.
 - Spam protection uses the `_honey` honeypot. The captcha is turned off for a smoother experience.
 
 ## Quote terms
